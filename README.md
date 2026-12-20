@@ -49,3 +49,15 @@ Invalid inputs preserve the last alarm state and return a blank temperature in C
 make test regenerates the table in memory, checks all 4096 ADC codes, replays the alarm sequence and exercises malformed input. The reference inverts the divider and beta equations independently for each in-range code. The test requires monotonic readings and maximum deviation below 0.15 °C.
 
 The host run measured 0.0952 °C peak deviation across 3474 valid codes. This excludes ADC nonlinearity, thermistor tolerance, self-heating and wiring error. No physical board or sensor was tested.
+
+## ADC acquisition experiment
+
+The [ADC Acquisition Lab](acquisition/) models what happens before a code reaches the firmware. A previous channel at ground and a 1 nF pin capacitor can make the simulated −20 °C input read −17.2 °C at 16 acquisition cycles. Compare the result at 373 cycles with the same C monitor.
+
+```sh
+make test
+python3 acquisition/sweep.py --cycles 16 --raw | ./replay
+python3 acquisition/sweep.py --cycles 373 --raw | ./replay
+```
+
+The lab includes the circuit, a timing sweep and an optional ngspice cross-check. The firmware build has no new dependencies.
