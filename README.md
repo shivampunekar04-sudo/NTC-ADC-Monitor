@@ -61,3 +61,15 @@ python3 acquisition/sweep.py --cycles 373 --raw | ./replay
 ```
 
 The lab includes the circuit, a timing sweep and an optional ngspice cross-check. The firmware build has no new dependencies.
+
+## Test the alarm with a jumper card
+
+The [NTC Fault Card](fault-card/) includes a routed KiCad PCB, schematic and a software model for five resistance values plus open and short faults. To see hysteresis without a board, replay the card from the repository root.
+
+```sh
+make replay
+python3 fault-card/card.py --raw ROOM HOLD HOT HOLD CLEAR | ./replay
+python3 fault-card/verify_monitor.py
+```
+
+Both HOLD samples read 57.7 °C. The second retains the alarm set by HOT. The [jumper guide](fault-card/guide.svg) shows each position and its predicted range.
