@@ -73,3 +73,8 @@ python3 fault-card/verify_monitor.py
 ```
 
 Both HOLD samples read 57.7 °C. The second retains the alarm set by HOT. The [jumper guide](fault-card/guide.svg) shows each position and its predicted range.
+
+
+## What if power fails during calibration?
+
+[Cal Safe](cal-safe/) simulates a two-slot EEPROM journal. Replay a 57.7 °C reading across six interrupted write boundaries. The lab keeps display correction separate from alarm logic.
